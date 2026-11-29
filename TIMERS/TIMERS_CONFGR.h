@@ -10,15 +10,6 @@ Github      : https://github.com/KerolosMaged
 #ifndef TIMERS_CONFGR_H
 #define TIMERS_CONFGR_H
 
-/*------ CLOCK Selection -----*/
-
-typedef enum {
-    HSE_CLK = 25000000,
-    HSI_CLK = 16000000,
-    PLL_CLK = 84000000,
-    LSE_CLK = 32768, 
-    LSI_CLK = 32000,
-}T_CLK;
 
 /*----------- Timers alias ----------*/
 

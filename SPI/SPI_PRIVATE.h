@@ -11,13 +11,13 @@ Github      : https://github.com/KerolosMaged
 
 /*============ SPI Registers ============*/
 typedef struct {
-    uint32_t    SPI_CR1    ;
-    uint32_t    SPI_CR2    ;
-    uint32_t    SPI_SR     ;
-    uint32_t    SPI_DR     ;
-    uint32_t    SPI_CRCPR  ;
-    uint32_t    SPI_RXCRCR ;
-    uint32_t    SPI_TXCRCR ;
+    volatile uint32_t    SPI_CR1    ;
+    volatile uint32_t    SPI_CR2    ;
+    volatile uint32_t    SPI_SR     ;
+    volatile uint32_t    SPI_DR     ;
+    volatile uint32_t    SPI_CRCPR  ;
+    volatile uint32_t    SPI_RXCRCR ;
+    volatile uint32_t    SPI_TXCRCR ;
 }SPI_n;
 
 /*============ SPI Registers Memory Map for addresses ============*/

@@ -38,9 +38,9 @@ typedef enum {
 #define     F_USB_OTG_FS__SDIO          (F_VCO_CLK/PLLQ)
 /*----------------- PLL Factories -------------*/
 #define     PLLM    25
-#define     PLLN    200
-#define     PLLP    2
-#define     PLLQ    4
+#define     PLLN    336
+#define     PLLP    4
+#define     PLLQ    7
 /*---------------- PLL Clock source -----------*/
 #define     PLLSRC_HSI      0
 #define     PLLSRC_HSE      1
@@ -96,6 +96,9 @@ typedef enum {
 /*==========================================*/
 
 
+/*==== Max loop count for every "wait until ready" ====*/
+
+#define RCC_TIMEOUT     100000UL
 
 
 

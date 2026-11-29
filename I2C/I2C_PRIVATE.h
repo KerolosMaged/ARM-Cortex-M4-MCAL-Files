@@ -11,16 +11,16 @@ Github      : https://github.com/KerolosMaged
 
 typedef struct {
     
-    uint32_t    I2C_CR1;
-    uint32_t    I2C_CR2;
-    uint32_t    I2C_OAR1;
-    uint32_t    I2C_OAR2;
-    uint32_t    I2C_DR;
-    uint32_t    I2C_SR1;
-    uint32_t    I2C_SR2;
-    uint32_t    I2C_CCR;
-    uint32_t    I2C_TRISE;
-    uint32_t    I2C_FLTR;
+    volatile uint32_t    I2C_CR1;
+    volatile uint32_t    I2C_CR2;
+    volatile uint32_t    I2C_OAR1;
+    volatile uint32_t    I2C_OAR2;
+    volatile uint32_t    I2C_DR;
+    volatile uint32_t    I2C_SR1;
+    volatile uint32_t    I2C_SR2;
+    volatile uint32_t    I2C_CCR;
+    volatile uint32_t    I2C_TRISE;
+    volatile uint32_t    I2C_FLTR;
 
 }I2C_n;
 

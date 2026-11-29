@@ -34,7 +34,7 @@ Github      : https://github.com/KerolosMaged
 /*========================== Intialtization of SPI ==========================*/
 /*===========================================================================*/
 
-void SPI_Init(uint32_t SPI_x){
+void SPI_Init(volatile SPI_n *SPI_x){
 
     if (SPI_x == SPI_1){
     
@@ -88,7 +88,7 @@ void PIN_ACCESS_SPI(uint8_t Copy_port, uint8_t Copy_pin){
 
 /*=================== Inialization of Slave mode ===================*/
 
-void SPI_SlaveInit(SPI_n*SPI_x ,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Copy_POL,FRAME_FORMAT Copy_Format,SLAVE_SEL Copy_SS,uint8_t Copy_TI_M){
+void SPI_SlaveInit(volatile SPI_n*SPI_x ,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Copy_POL,FRAME_FORMAT Copy_Format,SLAVE_SEL Copy_SS,uint8_t Copy_TI_M){
     
     /*----- Clear old setting ------*/
     SPI_x->SPI_CR1 = 0;
@@ -132,7 +132,7 @@ void SPI_SlaveInit(SPI_n*SPI_x ,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Cop
 
 /*=================== Transive of Slave mode ===================*/
 
-uint16_t SPI_SlaveTransive(SPI_n *SPI_x, uint16_t Copy_Data){
+uint16_t SPI_SlaveTransive(volatile SPI_n *SPI_x, uint16_t Copy_Data){
 
     while (GET_BIT(SPI_x->SPI_SR, 1) == 0);   /* wait until TX buffer empty */
     SPI_x->SPI_DR = Copy_Data;                          /* preload; sent when master clocks */
@@ -144,7 +144,7 @@ uint16_t SPI_SlaveTransive(SPI_n *SPI_x, uint16_t Copy_Data){
 /*=================== Trasmitter of Slave mode ===================*/
 
 /*------------------ Transmitting for char ------------------- */
-void SPI_SlaveTXChar(SPI_n *SPI_x, uint16_t Copy_Data)
+void SPI_SlaveTXChar(volatile SPI_n *SPI_x, uint16_t Copy_Data)
 {
     while (GET_BIT(SPI_x->SPI_SR, 1) == 0);   /* wait until TX buffer empty */
     SPI_x->SPI_DR = Copy_Data;                          /* preload; sent when master clocks */
@@ -152,7 +152,7 @@ void SPI_SlaveTXChar(SPI_n *SPI_x, uint16_t Copy_Data)
 
 
 /*------------------ Transmitting for string ------------------- */
-void SPI_SlaveTXString( SPI_n *SPI_x, uint8_t *Copy_data ){
+void SPI_SlaveTXString( volatile SPI_n *SPI_x, uint8_t *Copy_data ){
     uint32_t i=0;
     while (Copy_data[i] != '\0')
     {
@@ -165,7 +165,7 @@ void SPI_SlaveTXString( SPI_n *SPI_x, uint8_t *Copy_data ){
 
 /*=================== Reciver of Slave mode ===================*/
 
-uint16_t SPI_SlaveRX(SPI_n *SPI_x)
+uint16_t SPI_SlaveRX(volatile SPI_n *SPI_x)
 {
     while (GET_BIT(SPI_x->SPI_SR, 0) == 0);   /* wait for received data */
     return (uint16_t)SPI_x->SPI_DR;                     /* read clears RXNE */
@@ -177,7 +177,7 @@ uint16_t SPI_SlaveRX(SPI_n *SPI_x)
 /*===========================================================================*/
 
 
-void SPI_MasterInit(SPI_n*SPI_x ,BR_N Copy_N,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Copy_POL,FRAME_FORMAT Copy_Format,SLAVE_SEL Copy_SS,uint8_t Copy_TI_M){
+void SPI_MasterInit(volatile SPI_n*SPI_x ,BR_N Copy_N,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Copy_POL,FRAME_FORMAT Copy_Format,SLAVE_SEL Copy_SS,uint8_t Copy_TI_M){
 
     /*----- Clear old setting ------*/
     SPI_x->SPI_CR1 = 0;
@@ -220,7 +220,7 @@ void SPI_MasterInit(SPI_n*SPI_x ,BR_N Copy_N,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA
 
 /*=================== Transive of Master mode ===================*/
 
-uint16_t SPI_MasterTransive(SPI_n *SPI_x, uint16_t Copy_Data){
+uint16_t SPI_MasterTransive(volatile SPI_n *SPI_x, uint16_t Copy_Data){
 
     while (GET_BIT(SPI_x->SPI_SR, 1) == 0);   /* wait until TX buffer empty */
     SPI_x->SPI_DR = Copy_Data;                          /* preload; sent when master clocks */
@@ -232,7 +232,7 @@ uint16_t SPI_MasterTransive(SPI_n *SPI_x, uint16_t Copy_Data){
 /*=================== Trasmitter of Master mode ===================*/
 
 /*------------------ Transmitting for char ------------------- */
-void SPI_MasterTXChar(SPI_n *SPI_x, uint16_t Copy_Data)
+void SPI_MasterTXChar(volatile SPI_n *SPI_x, uint16_t Copy_Data)
 {
     while (GET_BIT(SPI_x->SPI_SR, 1) == 0);   /* wait until TX buffer empty */
     SPI_x->SPI_DR = Copy_Data;                          /* preload; sent when master clocks */
@@ -240,7 +240,7 @@ void SPI_MasterTXChar(SPI_n *SPI_x, uint16_t Copy_Data)
 
 
 /*------------------ Transmitting for string ------------------- */
-void SPI_MasterTXString( SPI_n *SPI_x, uint8_t *Copy_data ){
+void SPI_MasterTXString( volatile SPI_n *SPI_x, uint8_t *Copy_data ){
     uint32_t i=0;
     while (Copy_data[i] != '\0')
     {
@@ -253,7 +253,7 @@ void SPI_MasterTXString( SPI_n *SPI_x, uint8_t *Copy_data ){
 
 /*=================== Reciver of Master mode ===================*/
 
-uint16_t SPI_MasterRX(SPI_n *SPI_x)
+uint16_t SPI_MasterRX(volatile SPI_n *SPI_x)
 {
     while (GET_BIT(SPI_x->SPI_SR, 0) == 0);   /* wait for received data */
     return (uint16_t)SPI_x->SPI_DR;                     /* read clears RXNE */
@@ -269,7 +269,7 @@ uint16_t SPI_MasterRX(SPI_n *SPI_x)
 
 /*=================== Inialization of Slave mode ===================*/
 
-void SPI_SlaveHalfInit(SPI_n*SPI_x ,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Copy_POL,FRAME_FORMAT Copy_Format,SLAVE_SEL Copy_SS,uint8_t Copy_TI_M,SPI_DIR Copy_DIR){
+void SPI_SlaveHalfInit(volatile SPI_n*SPI_x ,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Copy_POL,FRAME_FORMAT Copy_Format,SLAVE_SEL Copy_SS,uint8_t Copy_TI_M,SPI_DIR Copy_DIR){
 
     /*----- Clear old setting ------*/
     SPI_x->SPI_CR1 = 0;
@@ -313,7 +313,7 @@ void SPI_SlaveHalfInit(SPI_n*SPI_x ,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL
 /*=================== Trasmitter of Slave mode ===================*/
 
 /*------------------ Transmitting for char ------------------- */
-void SPI_SlaveHalfTXChar(SPI_n *SPI_x, uint16_t Copy_Data)
+void SPI_SlaveHalfTXChar(volatile SPI_n *SPI_x, uint16_t Copy_Data)
 {
     SET_BIT(SPI_x->SPI_CR1, 14);                 /* BIDIOE = 1 : transmit mode */
     while (GET_BIT(SPI_x->SPI_SR, 1) == 0);      /* wait until TX buffer empty */
@@ -321,7 +321,7 @@ void SPI_SlaveHalfTXChar(SPI_n *SPI_x, uint16_t Copy_Data)
 }
 
 /*------------------ Transmitting for string ------------------- */
-void SPI_SlaveHalfTXString(SPI_n *SPI_x, uint8_t *Copy_data)
+void SPI_SlaveHalfTXString(volatile SPI_n *SPI_x, uint8_t *Copy_data)
 {
     uint32_t i = 0;
     while (Copy_data[i] != '\0')
@@ -333,7 +333,7 @@ void SPI_SlaveHalfTXString(SPI_n *SPI_x, uint8_t *Copy_data)
 
 /*=================== Reciver of Slave mode ===================*/
 
-uint16_t SPI_SlaveHalfRX(SPI_n *SPI_x)
+uint16_t SPI_SlaveHalfRX(volatile SPI_n *SPI_x)
 {
     while (GET_BIT(SPI_x->SPI_SR, 1) == 0);      /* wait last TX finished (TXE = 1) */
     while (GET_BIT(SPI_x->SPI_SR, 7) == 1);      /* wait BSY = 0 before changing direction */
@@ -350,7 +350,7 @@ uint16_t SPI_SlaveHalfRX(SPI_n *SPI_x)
 
 /*=================== Inialization of Master mode ===================*/
 
-void SPI_MasterHalfInit(SPI_n*SPI_x ,BR_N Copy_N,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Copy_POL,FRAME_FORMAT Copy_Format,SLAVE_SEL Copy_SS,uint8_t Copy_TI_M){
+void SPI_MasterHalfInit(volatile SPI_n*SPI_x ,BR_N Copy_N,FRAME_LEN Copy_LEN,CLK_PHA Copy_PHA, CLK_POL Copy_POL,FRAME_FORMAT Copy_Format,SLAVE_SEL Copy_SS,uint8_t Copy_TI_M){
 
     /*----- Clear old setting ------*/
     SPI_x->SPI_CR1 = 0;
@@ -396,7 +396,7 @@ void SPI_MasterHalfInit(SPI_n*SPI_x ,BR_N Copy_N,FRAME_LEN Copy_LEN,CLK_PHA Copy
 /*=================== Trasmitter of Master mode ===================*/
 
 /*------------------ Transmitting for char ------------------- */
-void SPI_MasterHalfTXChar(SPI_n *SPI_x, uint16_t Copy_Data)
+void SPI_MasterHalfTXChar(volatile SPI_n *SPI_x, uint16_t Copy_Data)
 {
     SET_BIT(SPI_x->SPI_CR1, 14);                 /* BIDIOE = 1 : transmit mode */
     SET_BIT(SPI_x->SPI_CR1, 6);                  /* SPE = 1 */
@@ -409,7 +409,7 @@ void SPI_MasterHalfTXChar(SPI_n *SPI_x, uint16_t Copy_Data)
 }
 
 /*------------------ Transmitting for string ------------------- */
-void SPI_MasterHalfTXString(SPI_n *SPI_x, uint8_t *Copy_data)
+void SPI_MasterHalfTXString(volatile SPI_n *SPI_x, uint8_t *Copy_data)
 {
     uint32_t i = 0;
 
@@ -429,7 +429,7 @@ void SPI_MasterHalfTXString(SPI_n *SPI_x, uint8_t *Copy_data)
 
 /*=================== Reciver of Master mode ===================*/
 
-uint16_t SPI_MasterHalfRX(SPI_n *SPI_x)
+uint16_t SPI_MasterHalfRX(volatile SPI_n *SPI_x)
 {
     uint16_t Local_Data;
 
@@ -452,12 +452,12 @@ uint16_t SPI_MasterHalfRX(SPI_n *SPI_x)
 /*======================================================================= STATUS FLAGS ========================================================================*/
 /*=============================================================================================================================================================*/
 
-uint8_t SPI_GetFlag(SPI_n *SPI_x, SPI_FLAG Copy_Flag)
+uint8_t SPI_GetFlag(volatile SPI_n *SPI_x, SPI_FLAG Copy_Flag)
 {
     return (uint8_t)GET_BIT(SPI_x->SPI_SR, Copy_Flag);
 }
 
-uint8_t SPI_IsBusy(SPI_n *SPI_x)
+uint8_t SPI_IsBusy(volatile SPI_n *SPI_x)
 {
     return (uint8_t)GET_BIT(SPI_x->SPI_SR, SPI_FLAG_BSY);
 }
@@ -467,7 +467,7 @@ uint8_t SPI_IsBusy(SPI_n *SPI_x)
 /*=============================================================================================================================================================*/
 
 /*------------------ Overrun : read DR then SR ------------------- */
-void SPI_ClearOVR(SPI_n *SPI_x)
+void SPI_ClearOVR(volatile SPI_n *SPI_x)
 {
     volatile uint32_t Local_Tmp;
     Local_Tmp = SPI_x->SPI_DR;
@@ -477,7 +477,7 @@ void SPI_ClearOVR(SPI_n *SPI_x)
 
 /*------------------ Mode fault : read SR then write CR1 ------------------- */
 /* Hardware clears SPE and MSTR on MODF, so call SPI_MasterInit again after this */
-void SPI_ClearMODF(SPI_n *SPI_x)
+void SPI_ClearMODF(volatile SPI_n *SPI_x)
 {
     volatile uint32_t Local_Tmp;
     Local_Tmp = SPI_x->SPI_SR;
@@ -486,13 +486,13 @@ void SPI_ClearMODF(SPI_n *SPI_x)
 }
 
 /*------------------ CRC error : write 0 to the flag ------------------- */
-void SPI_ClearCRCERR(SPI_n *SPI_x)
+void SPI_ClearCRCERR(volatile SPI_n *SPI_x)
 {
     CLEAR_BIT(SPI_x->SPI_SR, SPI_FLAG_CRCERR);
 }
 
 /*------------------ Frame format error (TI mode) : read SR ------------------- */
-void SPI_ClearFRE(SPI_n *SPI_x)
+void SPI_ClearFRE(volatile SPI_n *SPI_x)
 {
     volatile uint32_t Local_Tmp;
     Local_Tmp = SPI_x->SPI_SR;
@@ -500,7 +500,7 @@ void SPI_ClearFRE(SPI_n *SPI_x)
 }
 
 /*------------------ Get all error flags (0 = no error) ------------------- */
-uint32_t SPI_GetErrors(SPI_n *SPI_x)
+uint32_t SPI_GetErrors(volatile SPI_n *SPI_x)
 {
     return ( SPI_x->SPI_SR & SPI_ERR_MASK );
 }
@@ -512,7 +512,7 @@ uint32_t SPI_GetErrors(SPI_n *SPI_x)
 /*=================== Full duplex buffers ===================*/
 
 /*------------------ Master : transmit and receive buffer ------------------- */
-void SPI_MasterTransiveBuffer(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
+void SPI_MasterTransiveBuffer(volatile SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
 {
     uint32_t i;
     for (i = 0; i < Copy_Len; i++)
@@ -523,7 +523,7 @@ void SPI_MasterTransiveBuffer(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, 
 }
 
 /*------------------ Master : transmit only buffer ------------------- */
-void SPI_MasterTXBuffer(SPI_n *SPI_x, uint8_t *Copy_TX, uint32_t Copy_Len)
+void SPI_MasterTXBuffer(volatile SPI_n *SPI_x, uint8_t *Copy_TX, uint32_t Copy_Len)
 {
     uint32_t i;
     for (i = 0; i < Copy_Len; i++)
@@ -536,7 +536,7 @@ void SPI_MasterTXBuffer(SPI_n *SPI_x, uint8_t *Copy_TX, uint32_t Copy_Len)
 }
 
 /*------------------ Master : receive only buffer (sends dummy bytes) ------------------- */
-void SPI_MasterRXBuffer(SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len, uint8_t Copy_Dummy)
+void SPI_MasterRXBuffer(volatile SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len, uint8_t Copy_Dummy)
 {
     uint32_t i;
     for (i = 0; i < Copy_Len; i++)
@@ -547,7 +547,7 @@ void SPI_MasterRXBuffer(SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len, uint8
 }
 
 /*------------------ Slave : transmit and receive buffer ------------------- */
-void SPI_SlaveTransiveBuffer(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
+void SPI_SlaveTransiveBuffer(volatile SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
 {
     uint32_t i;
     for (i = 0; i < Copy_Len; i++)
@@ -557,7 +557,7 @@ void SPI_SlaveTransiveBuffer(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, u
 }
 
 /*------------------ Slave : transmit only buffer ------------------- */
-void SPI_SlaveTXBuffer(SPI_n *SPI_x, uint8_t *Copy_TX, uint32_t Copy_Len)
+void SPI_SlaveTXBuffer(volatile SPI_n *SPI_x, uint8_t *Copy_TX, uint32_t Copy_Len)
 {
     uint32_t i;
     for (i = 0; i < Copy_Len; i++)
@@ -567,7 +567,7 @@ void SPI_SlaveTXBuffer(SPI_n *SPI_x, uint8_t *Copy_TX, uint32_t Copy_Len)
 }
 
 /*------------------ Slave : receive only buffer ------------------- */
-void SPI_SlaveRXBuffer(SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
+void SPI_SlaveRXBuffer(volatile SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
 {
     uint32_t i;
     for (i = 0; i < Copy_Len; i++)
@@ -580,7 +580,7 @@ void SPI_SlaveRXBuffer(SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
 
 /*------------------ Master : receive buffer ------------------- */
 /* Follows the RM procedure: clear SPE after the second-last RXNE so that exactly Len frames are clocked */
-void SPI_MasterHalfRXBuffer(SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
+void SPI_MasterHalfRXBuffer(volatile SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
 {
     uint32_t i;
 
@@ -605,7 +605,7 @@ void SPI_MasterHalfRXBuffer(SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
 }
 
 /*------------------ Slave : receive buffer ------------------- */
-void SPI_SlaveHalfRXBuffer(SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
+void SPI_SlaveHalfRXBuffer(volatile SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
 {
     uint32_t i;
     for (i = 0; i < Copy_Len; i++)
@@ -620,7 +620,7 @@ void SPI_SlaveHalfRXBuffer(SPI_n *SPI_x, uint8_t *Copy_RX, uint32_t Copy_Len)
 
 /*------------------ Enable CRC (CRCEN can only change when SPE = 0) ------------------- */
 /* CRC size follows the frame length: 8-bit frame -> CRC8 , 16-bit frame -> CRC16 */
-void SPI_CRC_Enable(SPI_n *SPI_x, uint16_t Copy_Poly)
+void SPI_CRC_Enable(volatile SPI_n *SPI_x, uint16_t Copy_Poly)
 {
     uint32_t Local_SPE = GET_BIT(SPI_x->SPI_CR1, 6);
 
@@ -632,7 +632,7 @@ void SPI_CRC_Enable(SPI_n *SPI_x, uint16_t Copy_Poly)
     if (Local_SPE == 1) SET_BIT(SPI_x->SPI_CR1, 6);        /* restore SPE */
 }
 
-void SPI_CRC_Disable(SPI_n *SPI_x)
+void SPI_CRC_Disable(volatile SPI_n *SPI_x)
 {
     uint32_t Local_SPE = GET_BIT(SPI_x->SPI_CR1, 6);
 
@@ -643,23 +643,23 @@ void SPI_CRC_Disable(SPI_n *SPI_x)
 }
 
 /*------------------ Send the CRC after the next data (set after writing the last data to DR) ------------------- */
-void SPI_CRC_Next(SPI_n *SPI_x)
+void SPI_CRC_Next(volatile SPI_n *SPI_x)
 {
     SET_BIT(SPI_x->SPI_CR1, 12);                           /* CRCNEXT = 1 */
 }
 
-uint16_t SPI_GetRxCRC(SPI_n *SPI_x)
+uint16_t SPI_GetRxCRC(volatile SPI_n *SPI_x)
 {
     return (uint16_t)SPI_x->SPI_RXCRCR;
 }
 
-uint16_t SPI_GetTxCRC(SPI_n *SPI_x)
+uint16_t SPI_GetTxCRC(volatile SPI_n *SPI_x)
 {
     return (uint16_t)SPI_x->SPI_TXCRCR;
 }
 
 /*------------------ Full duplex buffer with CRC (returns 0 = OK , 1 = CRC error) ------------------- */
-static uint8_t SPI_TransiveBufferCRC(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
+static uint8_t SPI_TransiveBufferCRC(volatile SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
 {
     uint32_t i;
     volatile uint8_t Local_CRCFrame;
@@ -684,12 +684,12 @@ static uint8_t SPI_TransiveBufferCRC(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Co
     return (uint8_t)GET_BIT(SPI_x->SPI_SR, SPI_FLAG_CRCERR);
 }
 
-uint8_t SPI_MasterTransiveBufferCRC(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
+uint8_t SPI_MasterTransiveBufferCRC(volatile SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
 {
     return SPI_TransiveBufferCRC(SPI_x, Copy_TX, Copy_RX, Copy_Len);
 }
 
-uint8_t SPI_SlaveTransiveBufferCRC(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
+uint8_t SPI_SlaveTransiveBufferCRC(volatile SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy_RX, uint32_t Copy_Len)
 {
     return SPI_TransiveBufferCRC(SPI_x, Copy_TX, Copy_RX, Copy_Len);
 }
@@ -698,13 +698,13 @@ uint8_t SPI_SlaveTransiveBufferCRC(SPI_n *SPI_x, uint8_t *Copy_TX, uint8_t *Copy
 /*====================================================================== DISABLING THE SPI ====================================================================*/
 /*=============================================================================================================================================================*/
 
-void SPI_Enable(SPI_n *SPI_x)
+void SPI_Enable(volatile SPI_n *SPI_x)
 {
     SET_BIT(SPI_x->SPI_CR1, 6);                            /* SPE = 1 */
 }
 
 /*------------------ Disable after the last frame (does not wait for RXNE so it cannot hang) ------------------- */
-void SPI_Disable(SPI_n *SPI_x)
+void SPI_Disable(volatile SPI_n *SPI_x)
 {
     while (GET_BIT(SPI_x->SPI_SR, SPI_FLAG_TXE) == 0);     /* wait TXE = 1 */
     while (GET_BIT(SPI_x->SPI_SR, SPI_FLAG_BSY) == 1);     /* wait BSY = 0 */
@@ -715,7 +715,7 @@ void SPI_Disable(SPI_n *SPI_x)
 /*------------------ Disable and turn off the peripheral clock ------------------- */
 void SPI_DeInit(uint32_t SPI_x){
 
-    SPI_Disable((SPI_n*)SPI_x);
+    SPI_Disable((volatile SPI_n*)SPI_x);
 
     if (SPI_x == (uint32_t)SPI_1)       RCC_VoidStatusPeripheral_CLK( RCC_APB2 , SPI1EN , DISABLE);
     else if (SPI_x == (uint32_t)SPI_2)  RCC_VoidStatusPeripheral_CLK( RCC_APB1 , SPI2EN , DISABLE);
@@ -728,18 +728,18 @@ void SPI_DeInit(uint32_t SPI_x){
 /*=============================================================================================================================================================*/
 
 /*------------------ Data register address (for the DMA peripheral address) ------------------- */
-uint32_t SPI_GetDRAddress(SPI_n *SPI_x)
+uint32_t SPI_GetDRAddress(volatile SPI_n *SPI_x)
 {
     return (uint32_t)&(SPI_x->SPI_DR);
 }
 
-void SPI_DMA_Enable(SPI_n *SPI_x, SPI_DMA Copy_Request)
+void SPI_DMA_Enable(volatile SPI_n *SPI_x, SPI_DMA Copy_Request)
 {
     SET_BIT(SPI_x->SPI_CR2, Copy_Request);                 /* RXDMAEN = bit 0 , TXDMAEN = bit 1 */
 }
 
 /*------------------ Disable after the DMA transfer is complete ------------------- */
-void SPI_DMA_Disable(SPI_n *SPI_x, SPI_DMA Copy_Request)
+void SPI_DMA_Disable(volatile SPI_n *SPI_x, SPI_DMA Copy_Request)
 {
     while (GET_BIT(SPI_x->SPI_SR, SPI_FLAG_TXE) == 0);
     while (GET_BIT(SPI_x->SPI_SR, SPI_FLAG_BSY) == 1);
@@ -754,7 +754,7 @@ static SPI_CB SPI_RXNE_CB[4] = {0,0,0,0};
 static SPI_CB SPI_TXE_CB [4] = {0,0,0,0};
 static SPI_CB SPI_ERR_CB [4] = {0,0,0,0};
 
-static uint8_t SPI_GetIndex(SPI_n *SPI_x)
+static uint8_t SPI_GetIndex(volatile SPI_n *SPI_x)
 {
     if      (SPI_x == SPI_1) return 0;
     else if (SPI_x == SPI_2) return 1;
@@ -762,17 +762,17 @@ static uint8_t SPI_GetIndex(SPI_n *SPI_x)
     else                     return 3;
 }
 
-void SPI_EnableInterrupt(SPI_n *SPI_x, SPI_INT Copy_Int)
+void SPI_EnableInterrupt(volatile SPI_n *SPI_x, SPI_INT Copy_Int)
 {
     SET_BIT(SPI_x->SPI_CR2, Copy_Int);
 }
 
-void SPI_DisableInterrupt(SPI_n *SPI_x, SPI_INT Copy_Int)
+void SPI_DisableInterrupt(volatile SPI_n *SPI_x, SPI_INT Copy_Int)
 {
     CLEAR_BIT(SPI_x->SPI_CR2, Copy_Int);
 }
 
-void SPI_SetCallBack(SPI_n *SPI_x, SPI_INT Copy_Int, SPI_CB Copy_Func)
+void SPI_SetCallBack(volatile SPI_n *SPI_x, SPI_INT Copy_Int, SPI_CB Copy_Func)
 {
     uint8_t Local_Index = SPI_GetIndex(SPI_x);
 
@@ -785,7 +785,7 @@ void SPI_SetCallBack(SPI_n *SPI_x, SPI_INT Copy_Int, SPI_CB Copy_Func)
     }
 }
 
-static void SPI_IRQ_Handler(SPI_n *SPI_x)
+static void SPI_IRQ_Handler(volatile SPI_n *SPI_x)
 {
     uint8_t Local_Index = SPI_GetIndex(SPI_x);
 

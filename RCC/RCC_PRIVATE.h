@@ -14,8 +14,6 @@ Github      : https://github.com/KerolosMaged
 
 
 
-
-
 /*============================= CLOCK REGISTERS =================================*/
 
 #define     RCC_CR              *(( volatile uint32_t* )(0x40023800))
@@ -49,6 +47,11 @@ Github      : https://github.com/KerolosMaged
 #define     RCC_APB2LPENR       *(( volatile uint32_t* )(0x40023864))
 
 /*============================================================================== */
+
+
+/*============================================================================== */
+
+#define FLASH_ACR       (*(volatile uint32_t *)(0x40023C00UL))
 
 /*================ BITs OF RCC_CR =================*/
 
