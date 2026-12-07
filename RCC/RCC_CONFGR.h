@@ -33,14 +33,14 @@ typedef enum {
 /*====================== PLL Confgration ==========================*/
 // we'll make pll give 100 MHZ and optmize it to gives this value only
 /*----------------- Equations for PLL -------------*/
-#define     F_VCO_CLK                   (F_PLLCLK_INPUT * (PLL/PLLM))   
+#define     F_VCO_CLK                   (F_PLLCLK_INPUT * (PLLN/PLLM))   
 #define     F_PLL_GEN_CLK_OUTPUT        (F_VCO_CLK/PLLP)
 #define     F_USB_OTG_FS__SDIO          (F_VCO_CLK/PLLQ)
 /*----------------- PLL Factories -------------*/
 #define     PLLM    25
-#define     PLLN    200
-#define     PLLP    2
-#define     PLLQ    4
+#define     PLLN    336
+#define     PLLP    4
+#define     PLLQ    7
 /*---------------- PLL Clock source -----------*/
 #define     PLLSRC_HSI      0
 #define     PLLSRC_HSE      1
