@@ -96,6 +96,9 @@ typedef enum {
 /*==========================================*/
 
 
+/*==== Max loop count for every "wait until ready" ====*/
+
+#define RCC_TIMEOUT     100000UL
 
 
 

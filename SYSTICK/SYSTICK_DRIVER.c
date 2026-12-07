@@ -17,8 +17,13 @@ Github      : https://github.com/KerolosMaged
 #include "SYSTICK_INTERFACE.h"
 #include "SYSTICK_PRIVATE.h"
 
-void SysTick_Init(void){
 
+
+static uint32_t F_CLK = 0; 
+
+
+void SysTick_Init(void){
+    F_CLK = SYS_CLOCK_Value();
 
     SET_BIT(STK_CTRL,2);  
 }

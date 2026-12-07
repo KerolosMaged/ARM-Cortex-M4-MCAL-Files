@@ -35,7 +35,7 @@ static uint32_t DEF_PSC = 0 ;
 /*===================== TIMER initalization for timer name and clock from rcc ===================*/
 /*===============================================================================================*/
 
-void TIMERs_VoidInit(TIMX_t TIMx,T_CLK Copy_CLk){
+void TIMERs_VoidInit(TIMX_t TIMx){
     /*----------------- Selction of timer ----------------*/
     switch (TIMx)
     {
@@ -52,9 +52,9 @@ void TIMERs_VoidInit(TIMX_t TIMx,T_CLK Copy_CLk){
     }
 
     /*----- Set the clock -----*/
-    TIM_CLK = Copy_CLk;
+    TIM_CLK = SYS_CLOCK_Value();
     /*----- edit the prescaler for clock ------*/
-    DEF_PSC = ((Copy_CLk/1000000)-1);
+    DEF_PSC = ((TIM_CLK/1000000)-1);
 
 
 }
@@ -77,7 +77,7 @@ void PIN_ACCESS_TIMER(uint8_t port, uint8_t pin){
 
 /*================== TIMER Break Function from Pin ================*/
 
-void TIMERs_Break_Pin(TIMx_n *TIMx,T_Polarity Copy_Polarity){
+void TIMERs_Break_Pin(volatile TIMx_n *TIMx,T_Polarity Copy_Polarity){
     /*------ set the break enable -----*/
     SET_BIT(TIMx->REG_BDTR,12) ;
     /*------ apply polarity ------*/
@@ -93,26 +93,26 @@ void TIMERs_Break_Pin(TIMx_n *TIMx,T_Polarity Copy_Polarity){
 
 /*================== TIMER Break Function Software ================*/
 
-void TIMERs_Break_SW(TIMx_n *TIMx){
+void TIMERs_Break_SW(volatile TIMx_n *TIMx){
     /*------ set the break enable -----*/
     SET_BIT(TIMx->REG_EGR,7) ;
 }
 
 /*================== TIMER Break INTERRUPT Software ================*/
 
-void TIMERs_Break_IT_Enable(TIMx_n *TIMx) {
+void TIMERs_Break_IT_Enable(volatile TIMx_n *TIMx) {
     SET_BIT(TIMx->REG_DIER, 7); // BIE bit
 }
 
 /*================== TIMER Break Reload Software ================*/
 
-void TIMERs_Break_AOE_Enable(TIMx_n *TIMx) {
+void TIMERs_Break_AOE_Enable(volatile TIMx_n *TIMx) {
     SET_BIT(TIMx->REG_BDTR, 14); // AOE bit
 }
 
 /*================== TIMER Clearing signal ================*/
 
-void TIMERs_Clear(TIMx_n *TIMx, TRI_Polarity Copy_Polarity) {
+void TIMERs_Clear(volatile TIMx_n *TIMx, TRI_Polarity Copy_Polarity) {
     /*--- External trigger prescaler: no prescaler ---*/
     CLEAR_BIT(TIMx->REG_SMCR, 12);
     CLEAR_BIT(TIMx->REG_SMCR, 13);
@@ -138,7 +138,7 @@ void TIMERs_Clear(TIMx_n *TIMx, TRI_Polarity Copy_Polarity) {
 /*-------- u should know that Ttick = [(psc+1)/Fclk]     ///     over all period=[(ARR+1)*Ttick ------------*/
 /*==========================================================================================================*/
 
-void TIMERs_Set_Counter(TIMx_n *TIMx , DIRx Copy_DIR , CNS_MODE Copy_Mode , uint32_t Copy_PSC , uint32_t Copy_ARR ){
+void TIMERs_Set_Counter(volatile TIMx_n *TIMx , DIRx Copy_DIR , CNS_MODE Copy_Mode , uint32_t Copy_PSC , uint32_t Copy_ARR ){
 
     /*---------- DISABLE the counter  ----------*/ 
     CLEAR_BIT(TIMx->REG_CR1,0);
@@ -189,7 +189,7 @@ void TIMERs_Set_Counter(TIMx_n *TIMx , DIRx Copy_DIR , CNS_MODE Copy_Mode , uint
 /*================== Delay mille seconed ===========*/
 
 
-void TIMERs_VoidDelay_ms(TIMx_n *TIMx, uint32_t Copy_ms)
+void TIMERs_VoidDelay_ms(volatile TIMx_n *TIMx, uint32_t Copy_ms)
 {
     uint16_t PSC = (TIM_CLK / 1000) - 1;  // 1 tick = 1ms
     uint16_t ARR = Copy_ms - 1;
@@ -203,7 +203,7 @@ void TIMERs_VoidDelay_ms(TIMx_n *TIMx, uint32_t Copy_ms)
 
 /*================== Delay micro seconed ===========*/
 
-void TIMERs_VoidDelay_us(TIMx_n *TIMx, uint32_t Copy_us)
+void TIMERs_VoidDelay_us(volatile TIMx_n *TIMx, uint32_t Copy_us)
 {
     uint16_t PSC = (TIM_CLK) - 1;  // 1 tick = 1ms
     uint16_t ARR = Copy_us - 1;
@@ -222,7 +222,7 @@ void TIMERs_VoidDelay_us(TIMx_n *TIMx, uint32_t Copy_us)
 
 /*========= TIMERs Input Capture mode initialization ========*/
 
-void TIMERs_InputCaptureInit(TIMx_n *TIMx,T_CH Copy_CH,C_PSC Copy_psc,T_Edge Copy_Edge){
+void TIMERs_InputCaptureInit(volatile TIMx_n *TIMx,T_CH Copy_CH,C_PSC Copy_psc,T_Edge Copy_Edge){
 
     uint8_t CCER_E[4] = {0,4,8,12};
     uint8_t CCER_P[4] = {1,5,9,13};
@@ -297,7 +297,7 @@ void TIMERs_InputCaptureInit(TIMx_n *TIMx,T_CH Copy_CH,C_PSC Copy_psc,T_Edge Cop
 
 /*========= Get TIMERs Input Capture mode value ========*/
 
-uint32_t TIMERs_IC_GetValue(TIMx_n *TIMx,T_CH Copy_CH){
+uint32_t TIMERs_IC_GetValue(volatile TIMx_n *TIMx,T_CH Copy_CH){
 
     switch(Copy_CH)
     {
@@ -315,11 +315,11 @@ uint32_t TIMERs_IC_GetValue(TIMx_n *TIMx,T_CH Copy_CH){
 
 /*========= TIMERs Output Compare mode initialization ========*/
 
-void TIMERs_OutputCompareMode(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Polarity Copy_Polarity,T_PR Copy_PRE ,uint32_t Copy_ARR,uint32_t Copy_CCR){
+void TIMERs_OutputCompareMode(volatile TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Polarity Copy_Polarity,T_PR Copy_PRE ,uint32_t Copy_ARR,uint32_t Copy_CCR){
     
     uint8_t CCER_E[4] = {0,4,8,12};
     uint8_t CCER_P[4] = {1,5,9,13};
-    uint8_t CCER_NP[4] = {3,7,11,15};
+    //uint8_t CCER_NP[4] = {3,7,11,15};
     /*----- ARR value -----*/
     TIMx->REG_ARR= Copy_ARR;
     /*----- Choose of the preload -----*/
@@ -430,7 +430,7 @@ Duty      = (Ton * 100.0) / Period
 ....................................................
 */
 
-void TIMERs_InputPWM(TIMx_n *TIMx,T_CH Copy_CH1,T_CH Copy_CH2,C_PSC Copy_psc){
+void TIMERs_InputPWM(volatile TIMx_n *TIMx,T_CH Copy_CH1,T_CH Copy_CH2,C_PSC Copy_psc){
     /*----------- First Input Capture -----------*/
     TIMERs_InputCaptureInit(TIMx,Copy_CH1,Copy_psc,RISING_EDGE);
     /*----------- First Input Capture -----------*/
@@ -447,7 +447,7 @@ void TIMERs_InputPWM(TIMx_n *TIMx,T_CH Copy_CH1,T_CH Copy_CH2,C_PSC Copy_psc){
 
 /*========= Read Input PWM mode values ========*/
 
-PWM_RESULTS TIMERs_ReadPWM(TIMx_n *TIMx,C_PSC Copy_psc){
+PWM_RESULTS TIMERs_ReadPWM(volatile TIMx_n *TIMx,C_PSC Copy_psc){
     PWM_RESULTS Results;
 
     uint32_t PERIOD = TIMx->REG_CCR1;
@@ -487,7 +487,7 @@ Toff = Tperiod - Ton
 
 /*------------------ Advanced Timer Output PWM Setting ------------------*/
 
-void TIMERs_SetPWM_AD(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Polarity Copy_Polarity, DIRx Copy_DIR ,C_PSC Copy_psc,T_PR Copy_PRE ,uint32_t Copy_ARR,uint32_t Copy_CCR){
+void TIMERs_SetPWM_AD(volatile TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Polarity Copy_Polarity, DIRx Copy_DIR ,C_PSC Copy_psc,T_PR Copy_PRE ,uint32_t Copy_ARR,uint32_t Copy_CCR){
 
     CLEAR_BIT(TIMx->REG_CR1,0);
 
@@ -502,7 +502,7 @@ void TIMERs_SetPWM_AD(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Pola
 
 /*------------------ Set Freq ------------------*/
 
-void TIMERs_PWM_SetFreq(TIMx_n *TIMx,uint32_t Copy_Freq){
+void TIMERs_PWM_SetFreq(volatile TIMx_n *TIMx,uint32_t Copy_Freq){
 
     if(Copy_Freq == 0)
     {
@@ -521,7 +521,7 @@ void TIMERs_PWM_SetFreq(TIMx_n *TIMx,uint32_t Copy_Freq){
 
 /*------------------ Set Duty ------------------*/
 
-void TIMERs_PWM_SetDuty(TIMx_n *TIMx,T_CH Copy_CH,uint32_t Copy_Duty){
+void TIMERs_PWM_SetDuty(volatile TIMx_n *TIMx,T_CH Copy_CH,uint32_t Copy_Duty){
     
     uint32_t CCR_n = (((TIMx->REG_ARR + 1) * Copy_Duty) / 100 );
 
@@ -543,7 +543,7 @@ void TIMERs_PWM_SetDuty(TIMx_n *TIMx,T_CH Copy_CH,uint32_t Copy_Duty){
 
 /*!!!!!!!!!!!!!!!! U should to know that when u use this u should set duty and freq !!!!!!!!!!!!!!! */
 
-void TIMERs_SetPWM(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status){
+void TIMERs_SetPWM(volatile TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status){
     
     CLEAR_BIT(TIMx->REG_CR1, 0);
 	TIMERs_SetPWM_AD(
@@ -577,7 +577,7 @@ void TIMERs_SetPWM(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status){
 
 /*================ Initialization of OPM mode  ================*/
 
-void TIMERs_OPM_Init(TIMx_n *TIMx, T_CH Copy_CH, M_OPM Copy_mode ) {
+void TIMERs_OPM_Init(volatile TIMx_n *TIMx, T_CH Copy_CH, M_OPM Copy_mode ) {
 
     if(Copy_mode == FAST_OPM)
     {
@@ -601,7 +601,7 @@ void TIMERs_OPM_Init(TIMx_n *TIMx, T_CH Copy_CH, M_OPM Copy_mode ) {
 
 /*================ Setting of OPM mode  ================*/
 
-void TIMERs_OPM_Set(TIMx_n *TIMx,T_CH Copy_CH, T_Polarity Copy_Polarity,DIRx Copy_DIR,uint32_t t_DELAY, uint32_t t_PULSE){
+void TIMERs_OPM_Set(volatile TIMx_n *TIMx,T_CH Copy_CH, T_Polarity Copy_Polarity,DIRx Copy_DIR,uint32_t t_DELAY, uint32_t t_PULSE){
 
     if (t_DELAY == 0 || t_PULSE == 0){
         return;
@@ -634,14 +634,14 @@ void TIMERs_OPM_Set(TIMx_n *TIMx,T_CH Copy_CH, T_Polarity Copy_Polarity,DIRx Cop
 
 /*==================== Complementry & Dead time =========================*/
 
-void TIMER_1_Com_DT_Set(TIMx_n *TIMx,T_CH Copy_CH,T_Polarity Copy_Polarity,f32 Copy_DT){
+void TIMER_1_Com_DT_Set(volatile TIMx_n *TIMx,T_CH Copy_CH,T_Polarity Copy_Polarity,f32 Copy_DT){
 
     uint8_t CCER_E[4] = {0,4,8,12};
     uint8_t CCER_EN[3] = {2,6,10};
     uint8_t CCER_P[4] = {1,5,9,13};
     uint8_t CCER_NP[4] = {3,7,11,15};
     f32 t_DTS = (1 / TIM_CLK);
-    uint8_t DTG = Copy_DT / t_DTS;
+    //uint8_t DTG = Copy_DT / t_DTS;
 
 
     /*----- Disable O/P  -----*/

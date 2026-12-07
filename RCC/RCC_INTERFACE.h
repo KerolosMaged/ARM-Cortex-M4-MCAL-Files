@@ -11,6 +11,8 @@ Github      : https://github.com/KerolosMaged
 #include "../LIB/STD_TYPES_MATH.h"
 #include "RCC_CONFGR.h"
 
+uint32_t SYS_CLOCK_Value (void);
+
 void RCC_VoidSysInit( RCC_CLK Copy_Clk);
 
 void RCC_VoidStatusPeripheral_CLK(uint8_t BUS ,uint8_t Peripheral ,uint8_t Status);

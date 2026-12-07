@@ -17,41 +17,41 @@ Github      : https://github.com/KerolosMaged
 /*===================== TIMER initalization for timer name and clock from rcc ===================*/
 /*===============================================================================================*/
 
-void TIMERs_VoidInit(TIMX_t TIMx,T_CLK Copy_CLk);
+void TIMERs_VoidInit(TIMX_t TIMx);
 
 /*================== TIMER Break Function from pin ================*/
 
-void TIMERs_Break_Pin(TIMx_n *TIMx,T_Polarity Copy_Polarity);
+void TIMERs_Break_Pin(volatile TIMx_n *TIMx,T_Polarity Copy_Polarity);
 
 /*================= TIMER Break Function Software ================*/
 
-void TIMERs_Break_SW(TIMx_n *TIMx);
+void TIMERs_Break_SW(volatile TIMx_n *TIMx);
 
 /*================== TIMER Break INTERRUPT Software ================*/
 
-void TIMERs_Break_IT_Enable(TIMx_n *TIMx); 
+void TIMERs_Break_IT_Enable(volatile TIMx_n *TIMx); 
 
 /*================== TIMER Break Reload Software ================*/
 
-void TIMERs_Break_AOE_Enable(TIMx_n *TIMx);
+void TIMERs_Break_AOE_Enable(volatile TIMx_n *TIMx);
 
 /*================== TIMER Clearing signal ================*/
 
-void TIMERs_Clear(TIMx_n *TIMx, TRI_Polarity Copy_Polarity);
+void TIMERs_Clear(volatile TIMx_n *TIMx, TRI_Polarity Copy_Polarity);
 
 /*============================================================================*/
 /*========================= Timer counter setting ============================*/
 /*============================================================================*/
 /*===================== Set counter setting ==================*/
-void TIMERs_Set_Counter(TIMx_n *TIMx , DIRx Copy_DIR , CNS_MODE Copy_Mode , uint32_t Copy_PSC , uint32_t Copy_ARR );
+void TIMERs_Set_Counter(volatile TIMx_n *TIMx , DIRx Copy_DIR , CNS_MODE Copy_Mode , uint32_t Copy_PSC , uint32_t Copy_ARR );
 
 /*================== Delay mille seconed ===========*/
 
-void TIMERs_VoidDelay_ms(TIMx_n *TIMx, uint32_t Copy_ms);
+void TIMERs_VoidDelay_ms(volatile TIMx_n *TIMx, uint32_t Copy_ms);
 
 /*================== Delay micro seconed ===========*/
 
-void TIMERs_VoidDelay_us(TIMx_n *TIMx, uint32_t Copy_us);
+void TIMERs_VoidDelay_us(volatile TIMx_n *TIMx, uint32_t Copy_us);
 
 /*============================================================================================================*/
 /*======================================== [ compare / Capture Mode ] ========================================*/
@@ -60,15 +60,15 @@ void TIMERs_VoidDelay_us(TIMx_n *TIMx, uint32_t Copy_us);
 /*---------------------------- INPUT MODE Functions ---------------------------------*/
 
 /*========= TIMERs Input Capture mode initialization ========*/
-void TIMERs_InputCaptureInit(TIMx_n *TIMx,T_CH Copy_CH,C_PSC Copy_psc,T_Edge Copy_Edge);
+void TIMERs_InputCaptureInit(volatile TIMx_n *TIMx,T_CH Copy_CH,C_PSC Copy_psc,T_Edge Copy_Edge);
 
 /*========= Get TIMERs Input Capture mode value ========*/
-uint32_t TIMERs_IC_GetValue(TIMx_n *TIMx,T_CH Copy_CH);
+uint32_t TIMERs_IC_GetValue(volatile TIMx_n *TIMx,T_CH Copy_CH);
 
 /*--------------------------- OUTPUT MODE Functions ----------------------------*/
 
 /*========= TIMERs Output Compare mode initialization ========*/
-void TIMERs_OutputCompareMode(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Polarity Copy_Polarity,T_PR Copy_PRE ,uint32_t Copy_ARR,uint32_t Copy_CCR );
+void TIMERs_OutputCompareMode(volatile TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Polarity Copy_Polarity,T_PR Copy_PRE ,uint32_t Copy_ARR,uint32_t Copy_CCR );
 
 
 
@@ -96,11 +96,11 @@ Duty      = (Ton * 100.0) / Period
 ....................................................
 */
 
-void TIMERs_InputPWM(TIMx_n *TIMx,T_CH Copy_CH1,T_CH Copy_CH2,C_PSC Copy_psc);
+void TIMERs_InputPWM(volatile TIMx_n *TIMx,T_CH Copy_CH1,T_CH Copy_CH2,C_PSC Copy_psc);
 
 /*-------------------- Read Input PWM mode values --------------------*/
 
-PWM_RESULTS TIMERs_ReadPWM(TIMx_n *TIMx,C_PSC Copy_psc);
+PWM_RESULTS TIMERs_ReadPWM(volatile TIMx_n *TIMx,C_PSC Copy_psc);
 
 /*------------------------------------------------------------------------------*/
 /*--------------------------- OUTPUT MODE Functions ----------------------------*/
@@ -122,20 +122,20 @@ Toff = Tperiod - Ton
 
 /*------------------ Advanced Timer Output PWM Setting ------------------*/
 
-void TIMERs_SetPWM_AD(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Polarity Copy_Polarity, DIRx Copy_DIR ,C_PSC Copy_psc,T_PR Copy_PRE ,uint32_t Copy_ARR,uint32_t Copy_CCR);
+void TIMERs_SetPWM_AD(volatile TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status,T_Polarity Copy_Polarity, DIRx Copy_DIR ,C_PSC Copy_psc,T_PR Copy_PRE ,uint32_t Copy_ARR,uint32_t Copy_CCR);
 /*------------------ Set Freq ------------------*/
 
-void TIMERs_PWM_SetFreq(TIMx_n *TIMx,uint32_t Copy_Freq);
+void TIMERs_PWM_SetFreq(volatile TIMx_n *TIMx,uint32_t Copy_Freq);
 
 /*------------------ Set Duty ------------------*/
 
-void TIMERs_PWM_SetDuty(TIMx_n *TIMx,T_CH Copy_CH,uint32_t Copy_Duty);
+void TIMERs_PWM_SetDuty(volatile TIMx_n *TIMx,T_CH Copy_CH,uint32_t Copy_Duty);
 
 /*------------------ defualt Timer Output PWM Setting ------------------*/
 
 /*!!!!!!!!!!!!!!!! u should to know that when u use this u should set duty and freq !!!!!!!!!!!!!!! */
 
-void TIMERs_SetPWM(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status);
+void TIMERs_SetPWM(volatile TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status);
 
 /*==========================================================================================*/
 
@@ -147,11 +147,11 @@ void TIMERs_SetPWM(TIMx_n *TIMx,T_CH Copy_CH,OUTPUT_STATUS Copy_Status);
 
 /*================ Initialization of OPM mode  ================*/
 
-void TIMERs_OPM_Init(TIMx_n *TIMx, T_CH Copy_CH, M_OPM Copy_mode );
+void TIMERs_OPM_Init(volatile TIMx_n *TIMx, T_CH Copy_CH, M_OPM Copy_mode );
 
 /*================ Setting of OPM mode  ================*/
 
-void TIMERs_OPM_Set(TIMx_n *TIMx,T_CH Copy_CH, T_Polarity Copy_Polarity,DIRx Copy_DIR,uint32_t t_DELAY, uint32_t t_PULSE);
+void TIMERs_OPM_Set(volatile TIMx_n *TIMx,T_CH Copy_CH, T_Polarity Copy_Polarity,DIRx Copy_DIR,uint32_t t_DELAY, uint32_t t_PULSE);
 
 
 /*=====================================================================================================================*/
@@ -161,7 +161,7 @@ void TIMERs_OPM_Set(TIMx_n *TIMx,T_CH Copy_CH, T_Polarity Copy_Polarity,DIRx Cop
 
 /*==================== Complementry & Dead time =========================*/
 
-void TIMER_1_Com_DT_Set(TIMx_n *TIMx,T_CH Copy_CH,T_Polarity Copy_Polarity,f32 Copy_DT);
+void TIMER_1_Com_DT_Set(volatile TIMx_n *TIMx,T_CH Copy_CH,T_Polarity Copy_Polarity,f32 Copy_DT);
 
 /*=========================== Timer 6 step PWM ==========================*/
 
